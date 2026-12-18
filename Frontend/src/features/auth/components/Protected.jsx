@@ -18,3 +18,5 @@ const Protected = ({children}) =>{
     return children; //if user is logged-in then render the children components
 }
 
+export default Protected; //exporting the Protected component to be used in other components
+

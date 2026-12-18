@@ -2,7 +2,7 @@
 // context api
 
 import {createContext , useState , useEffect} from "react";
-import {getMe} from "../api/auth.api.js"; 
+import { getMe } from "./services/auth.api.js";
 export const AuthContext = createContext();
 
 export const AuthProvider = ({children}) => {

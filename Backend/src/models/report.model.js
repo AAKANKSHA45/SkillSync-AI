@@ -142,11 +142,10 @@ const skillGapSchema = new mongoose.Schema({
 
 // SubSchema :
 const preparationPlanSchema = new mongoose.Schema({
-    day:{
-        type: String,
-        required:[true , "Day is required" ]
-
-    }, 
+   day: {
+    type: Number,
+    required: true
+},
 
     focus:{
         type: String,
@@ -185,11 +184,22 @@ const interviewReportSchema = new mongoose.Schema({
         max: 100
     },
 
-    technicalQuestion: [technicalQuestionSchema],
-    behavioralQuestion: [behavioralQuestionSchema],
+   technicalQuestions: [technicalQuestionSchema],
+   behavioralQuestions: [behavioralQuestionSchema],
     skillGaps: [skillGapSchema],
-    preparationPlana:[preparationPlanSchema]
+    preparationPlan:[preparationPlanSchema],
     // The square brackets [] mean: these fields will be array ( subdocuments will be element of array)
+
+    user:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+    },
+
+    title :{
+        type: String,
+        required: [true , "Title is required"]
+    }
+
 },
 {
     timestamps: true

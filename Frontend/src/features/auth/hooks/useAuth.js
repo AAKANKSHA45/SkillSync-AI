@@ -62,9 +62,18 @@ export const useAuth = () => {
      useEffect(()=>{ //see reason of using  in OneNote  
 
         const getAndSetUser = async() =>{
-            const data = await getMe() //calling the getMe function from the auth.api.js file to get the user data from the backend and storing it in the data variable
-            setUser(data.user) 
-            setLoading(false) //setting the loading state to false because we have got the user data from the api call and we can now render the children components
+            try{
+                const data = await getMe() //calling the getMe function from the auth.api.js file to get the user data from the backend and storing it in the data variable
+                setUser(data.user) //setting the user data in the context so that we can use it in the components
+
+            }catch(err){
+                console.log(err);
+            }finally{
+                 setLoading(false) //setting the loading state to false because we have got the user data from the api call and we can now render the children components
+
+            }
+            
+           
         }
 
         getAndSetUser() //calling the getAndSetUser function to get the user data from the backend and set it in the user state
